@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "London City Events";
+}
+
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="jumbotron text-center bg-light p-5 rounded shadow-sm">
+        <h1 class="display-4">🎉 Welcome to London City Events</h1>
+        <p class="lead">Discover, book, and organize amazing events in London, Ontario!</p>
+        <hr class="my-4">
+        <p>Explore upcoming events or manage your own with ease.</p>
+        <div class="mt-4">
+            <a href="@Url.Action("News", "Event")" class="btn btn-primary btn-lg mx-2">View News</a>
+            <a href="@Url.Action("AddEvent", "Event")" class="btn btn-success btn-lg mx-2">Add Event</a>
+            <a href="@Url.Action("BookEvent", "Event")" class="btn btn-warning btn-lg mx-2">Book Event</a>
+            <a href="@Url.Action("Contact", "Event")" class="btn btn-info btn-lg mx-2">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Upcoming Events Section -->
+    <div class="mt-5">
+        <h2 class="mb-4 text-center">📅 Upcoming Events</h2>
+        <div class="row">
+            <!-- Example Event Card 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Music Festival">
+                    <div class="card-body">
+                        <h5 class="card-title">London Music Festival</h5>
+                        <p class="card-text">Join local and international artists for a 3-day musical extravaganza at Victoria Park.</p>
+                        <p class="text-muted"><i class="bi bi-calendar-event"></i> Nov 10–12, 2025</p>
+                        <a href="@Url.Action("BookEvent", "Home")" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Event Card 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Art Walk">
+                    <div class="card-body">
+                        <h5 class="card-title">Downtown Art Walk</h5>
+                        <p class="card-text">Experience local art along Dundas Place with live painting and exhibitions throughout the weekend.</p>
+                        <p class="text-muted"><i class="bi bi-calendar-event"></i> Nov 15–17, 2025</p>
+                        <a href="@Url.Action("BookEvent", "Home")" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Event Card 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82b302a?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Theatre">
+                    <div class="card-body">
+                        <h5 class="card-title">Winter Theatre Season</h5>
+                        <p class="card-text">Grand Theatre presents “A Christmas Carol” with tickets available for early booking.</p>
+                        <p class="text-muted"><i class="bi bi-calendar-event"></i> Dec 1–24, 2025</p>
+                        <a href="@Url.Action("BookEvent", "Home")" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="mt-5 p-4 bg-light rounded shadow-sm">
+        <h2 class="text-center mb-3">About London City Events</h2>
+        <p class="text-center">London City Events is your go-to platform for discovering, booking, and managing events in London, Ontario. Whether you are an event organizer or a participant, our platform makes event management simple and efficient.</p>
+    </div>
+</div>
