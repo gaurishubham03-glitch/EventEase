@@ -1,0 +1,49 @@
+﻿@model EventEase.Web.Models.BookEventOutModel
+
+@{
+    ViewData["Title"] = "Book Event";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 rounded">
+                <h2 class="text-center mb-4">🎟️ Book Your Event</h2>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="VisitorName" class="form-label">Your Name</label>
+                        <input asp-for="VisitorName" class="form-control" placeholder="Enter your name" />
+                        <span asp-validation-for="VisitorName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VisitorEmail" class="form-label">Email</label>
+                        <input asp-for="VisitorEmail" type="email" class="form-control" placeholder="Enter your email" />
+                        <span asp-validation-for="VisitorEmail" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VisitorContact" class="form-label">Contact Number</label>
+                        <input asp-for="VisitorContact" type="number" class="form-control" placeholder="Enter your contact number" />
+                        <span asp-validation-for="VisitorContact" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">Book Event</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("ShowEvent", "Event")" class="btn btn-secondary btn-sm">⬅ Back to Events</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

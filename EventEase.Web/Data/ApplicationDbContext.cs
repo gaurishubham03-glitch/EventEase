@@ -9,5 +9,7 @@ namespace EventEase.Web.Data
 
         }
         public DbSet<EventEase.Web.Models.Entities.Event> Events { get; set; }//table name events
+        public DbSet<EventEase.Web.Models.Entities.AddEvent> AddEvents { get; set; }
+        public DbSet<EventEase.Web.Models.Entities.BookEvent> VisitorList { get; set; }
     }
 }

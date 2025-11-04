@@ -1,0 +1,95 @@
+﻿@model EventEase.Web.Models.AddEventOutModel
+
+@{
+    ViewData["Title"] = "Add Event";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg p-4 rounded border-primary">
+                <h2 class="text-center mb-4 text-primary">🎉 Add New Event</h2>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="EventCategory" class="form-label">Event Category</label>
+                        <select asp-for="EventCategory" class="form-select">
+                            <option value="">Select Category</option>
+                            <option value="Exhibition">Exhibition</option>
+                            <option value="Concert">Concert</option>
+                            <option value="Corporate Event">Corporate Event</option>
+                            <option value="Workshop">Workshop</option>
+                        </select>
+                        <span asp-validation-for="EventCategory" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EventType" class="form-label">Event Type</label>
+                        <select asp-for="EventType" class="form-select">
+                            <option value="">Free/Ticket</option>
+                            <option value="Free">Free</option>
+                            <option value="Ticket">Ticket</option>
+                        </select>
+                        <span asp-validation-for="EventType" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EventName" class="form-label">Event Name</label>
+                        <input asp-for="EventName" class="form-control" placeholder="Enter Event Name" />
+                        <span asp-validation-for="EventName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="OrganizerName" class="form-label">Organizer Name</label>
+                        <input asp-for="OrganizerName" class="form-control" placeholder="Enter Organizer Name" />
+                        <span asp-validation-for="OrganizerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="OrganizerAddress" class="form-label">Organizer Address</label>
+                        <input asp-for="OrganizerAddress" class="form-control" placeholder="Enter Organizer Address" />
+                        <span asp-validation-for="OrganizerAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="OrganizerContact" class="form-label">Organizer Contact Number</label>
+                        <input asp-for="OrganizerContact" type="text" class="form-control" placeholder="Enter Contact Number" />
+                        <span asp-validation-for="OrganizerContact" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EventVenue" class="form-label">Event Venue</label>
+                        <input asp-for="EventVenue" class="form-control" placeholder="Enter Event Venue" />
+                        <span asp-validation-for="EventVenue" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Eventime" class="form-label">Event Date & Time</label>
+                        <input asp-for="Eventime" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="Eventime" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EventDescription" class="form-label">Event Description</label>
+                        <textarea asp-for="EventDescription" class="form-control" placeholder="Enter Event Description" rows="3"></textarea>
+                        <span asp-validation-for="EventDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">💾 Save Event</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("ShowEvent", "Event")" class="btn btn-secondary btn-sm">⬅ Back to Events</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

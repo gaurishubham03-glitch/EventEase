@@ -96,5 +96,55 @@ namespace EventEase.Web.Controllers
         {
             return View();
         }
-    }
+        [HttpGet]
+        public IActionResult AddEvent()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> AddEvent(AddEventOutModel addEvent)
+        {
+            var newEvent = new AddEvent
+            {
+                EventType = addEvent.EventType,
+                EventCategory = addEvent.EventCategory,
+                EventName = addEvent.EventName,
+                EventDescription = addEvent.EventDescription,
+                EventVenue = addEvent.EventVenue,
+                Eventime = addEvent.Eventime,
+                OrganizerName = addEvent.OrganizerName,
+                OrganizerAddress = addEvent.OrganizerAddress,
+                OrganizerContact = addEvent.OrganizerContact,
+                InsertDate = DateTime.Now
+            };
+            await dbContext.AddEvents.AddAsync(newEvent);
+            await dbContext.SaveChangesAsync();
+            return View();
+        }
+        [HttpGet]
+        public IActionResult ShowEvent()
+        {
+            var events = dbContext.AddEvents.ToList();
+            return View(events);
+        }
+        [HttpGet]
+        public IActionResult BookEvent()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> BookEvent(BookEventOutModel bookEvent)
+        {
+            var booking = new BookEvent
+            {
+                VisitorName = bookEvent.VisitorName,
+                VisitorContact = bookEvent.VisitorContact,
+                VisitorEmail = bookEvent.VisitorEmail
+               
+            };
+            await dbContext.VisitorList.AddAsync(booking);
+            await dbContext.SaveChangesAsync();
+            return View();
+        }
+        }
 }
